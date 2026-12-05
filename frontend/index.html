@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CardioGuard | Heart Disease Prediction</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+
+        <div class="brand">
+            <div class="brand-heart">
+                <i class="fa-solid fa-heart-pulse"></i>
+            </div>
+
+            <div>
+                <h2>Cardio<span>Guard</span></h2>
+                <p>AI-Powered Heart Health Monitor</p>
+            </div>
+        </div>
+
+        <nav>
+            <a class="active" href="#">
+                <i class="fa-solid fa-house"></i> Home
+            </a>
+
+            <a href="#aboutSection">
+                <i class="fa-solid fa-circle-info"></i> About
+            </a>
+
+            <a href="#historySection">
+                <i class="fa-solid fa-chart-column"></i> History
+            </a>
+
+            <a href="#contactSection">
+                <i class="fa-solid fa-envelope"></i> Contact
+            </a>
+        </nav>
+
+        <div class="ai-status">
+            <span></span>
+            AI Engine Online
+        </div>
+
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- LEFT SECTION -->
+        <section class="left-section">
+
+            <div class="hero-text">
+
+                <h1>
+                    Your Heart,
+                    <strong>Our Priority</strong>
+                </h1>
+
+                <p>
+                    Advanced AI for early detection<br>
+                    and better heart care.
+                </p>
+
+                <button
+                    type="button"
+                    class="start-btn"
+                    onclick="document.getElementById('predictionForm').scrollIntoView({behavior:'smooth',block:'center'})"
+                >
+                    Start Assessment
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+
+            </div>
+
+
+            <!-- HEART AREA -->
+            <div class="heart-area">
+
+                <div class="heart-glow"></div>
+
+                <div class="orbit orbit-one"></div>
+                <div class="orbit orbit-two"></div>
+
+
+                <!-- AGE CARD -->
+                <div class="floating-card age-card">
+
+                    <div class="card-icon">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+
+                    <div>
+                        <small>Age</small>
+                        <strong>45 Years</strong>
+                    </div>
+
+                </div>
+
+
+                <!-- BLOOD PRESSURE CARD -->
+                <div class="floating-card bp-card">
+
+                    <div class="card-icon">
+                        <i class="fa-solid fa-droplet"></i>
+                    </div>
+
+                    <div>
+                        <small>Blood Pressure</small>
+                        <strong>130 mmHg</strong>
+                    </div>
+
+                </div>
+
+
+                <!-- CHOLESTEROL CARD -->
+                <div class="floating-card cholesterol-card">
+
+                    <div class="card-icon">
+                        <i class="fa-solid fa-vial"></i>
+                    </div>
+
+                    <div>
+                        <small>Cholesterol</small>
+                        <strong>220 mg/dl</strong>
+                    </div>
+
+                </div>
+
+
+                <!-- HEART RATE CARD -->
+                <div class="floating-card rate-card">
+
+                    <div class="card-icon">
+                        <i class="fa-solid fa-heart-pulse"></i>
+                    </div>
+
+                    <div>
+                        <small>Heart Rate</small>
+                        <strong>150 bpm</strong>
+                    </div>
+
+                </div>
+
+
+                <!-- HEART IMAGE -->
+                <div class="heart-image-wrapper">
+
+                    <img
+                        src="assets/heart.jpg"
+                        alt="Human Heart"
+                        class="heart-image"
+                    >
+
+                </div>
+
+            </div>
+
+
+            <!-- ECG -->
+            <div class="ecg-section">
+
+                <div class="ecg-line">
+
+                    <svg viewBox="0 0 700 100" preserveAspectRatio="none">
+
+                        <polyline
+                            points="
+                            0,55 35,55 55,55 70,40
+                            82,70 94,55 110,55 125,55
+                            140,15 150,90 160,55
+                            190,55 210,55 230,55
+                            245,42 258,67 275,55
+                            310,55 330,55 345,22
+                            355,85 365,55
+                            400,55 430,55 450,40
+                            463,70 475,55
+                            520,55 550,55 565,18
+                            575,88 585,55
+                            620,55 650,55 680,55 700,55
+                            "
+                        />
+
+                    </svg>
+
+                </div>
+
+
+                <div class="monitoring-badge">
+                    <span class="pulse-dot"></span>
+                    <i class="fa-solid fa-heart-pulse"></i>
+                    Heart Monitoring Active
+                </div>
+
+            </div>
+
+
+            <!-- PREDICTION RESULT -->
+            <div class="result-card">
+
+                <div class="result-left">
+
+                    <div class="result-icon">
+                        <i class="fa-solid fa-heart-pulse"></i>
+                    </div>
+
+                    <div>
+                        <h3>Prediction Results</h3>
+                        <p>Your model analysis is awaiting input</p>
+                    </div>
+
+                </div>
+
+
+                <div class="result-status">
+
+                    <div class="risk-circle">
+                        <span>—</span>
+                    </div>
+
+                    <div class="risk-text">
+                        <h2>Awaiting Analysis</h2>
+                        <p>Enter patient details to generate a prediction.</p>
+                    </div>
+
+                </div>
+
+                <button
+                    type="button"
+                    id="downloadReportBtn"
+                    class="download-report-btn"
+                    disabled
+>
+                   <i class="fa-solid fa-file-pdf"></i>
+                    Download PDF Report
+                </button>
+
+
+                <div class="mini-ecg">
+
+                    <svg viewBox="0 0 300 80">
+
+                        <polyline
+                            points="
+                            0,45 30,45 45,45 58,30
+                            68,62 78,45 110,45
+                            130,45 145,20 155,70
+                            165,45 205,45 220,45
+                            235,30 245,62 255,45 300,45
+                            "
+                        />
+
+                    </svg>
+
+                    <div class="mini-heart">
+                        <i class="fa-solid fa-heart"></i>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="disclaimer">
+                <i class="fa-solid fa-circle-info"></i>
+                This result is for educational purposes only.
+            </div>
+
+        </section>
+
+
+        <!-- RIGHT PANEL -->
+        <aside class="prediction-panel">
+
+            <div class="panel-header">
+
+                <div class="panel-title-icon">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+
+                <div>
+                    <h2>Patient Details</h2>
+                    <p>Enter the patient's parameters to get a prediction</p>
+                </div>
+
+            </div>
+
+
+            <!-- PREDICTION FORM -->
+            <form id="predictionForm">
+
+                <div class="form-grid">
+
+
+                    <!-- AGE -->
+                    <div class="input-group">
+
+                        <label>
+                            <i class="fa-solid fa-user"></i> Age
+                        </label>
+
+                        <div class="input-box">
+                            <input
+                                type="number"
+                                id="age"
+                                placeholder="e.g. 45"
+                                min="1"
+                                max="120"
+                                required
+                            >
+                        </div>
+
+                    </div>
+
+
+                    <!-- SEX -->
+                    <div class="input-group">
+
+                        <label>
+                            <i class="fa-solid fa-venus-mars"></i> Sex
+                        </label>
+
+                        <div class="input-box">
+                            <select id="sex" required>
+                                <option value="" selected disabled>Select</option>
+                                <option value="1">Male</option>
+                                <option value="0">Female</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+
+                    <!-- CHEST PAIN -->
+                    <div class="input-group">
+
+                        <label>
+                            <i class="fa-solid fa-heart"></i> Chest Pain Type
+                        </label>
+
+                        <div class="input-box">
+                            <select id="cp" required>
+                                <option value="" selected disabled>Select</option>
+                                <option value="0">Typical Angina</option>
+                                <option value="1">Atypical Angina</option>
+                                <option value="2">Non-anginal Pain</option>
+                                <option value="3">Asymptomatic</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+
+                    <!-- BLOOD PRESSURE -->
+                    <div class="input-group">
+
+                        <label>
+                            <i class="fa-solid fa-droplet"></i> Blood Pressure
+                        </label>
+
+                        <div class="input-box">
+                            <input
+                                type="number"
+                                id="trestbps"
+                                placeholder="e.g. 130"
+                                min="80"
+                                max="250"
+                                required
+                            >
+                        </div>
+
+                    </div>
+
+
+                    <!-- CHOLESTEROL -->
+                    <div class="input-group">
+
+                        <label>
+                            <i class="fa-solid fa-vial"></i> Cholesterol
+                        </label>
+
+                        <div class="input-box">
+                            <input
+                                type="number"
+                                id="chol"
+                                placeholder="e.g. 220"
+                                min="100"
+                                max="600"
+                                required
+                            >
+                        </div>
+
+                    </div>
+
+
+                    <!-- FASTING BLOOD SUGAR -->
+                    <div class="input-group">
+
+                        <label>
+                            <i class="fa-solid fa-candy-cane"></i> Fasting Blood Sugar
+                        </label>
+
+                        <div class="input-box">
+                            <select id="fbs" required>
+                                <option value="" selected disabled>Select</option>
+                                <option value="1">&gt; 120 mg/dl</option>
+                                <option value="0">&le; 120 mg/dl</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+
+                    <!-- RESTING ECG -->
+                    <div class="input-group">
+
+                        <label>
+                            <i class="fa-solid fa-wave-square"></i> Resting ECG
+                        </label>
+
+                        <div class="input-box">
+                            <select id="restecg" required>
+                                <option value="" selected disabled>Select</option>
+                                <option value="0">Normal</option>
+                                <option value="1">ST-T Abnormality</option>
+                                <option value="2">LV Hypertrophy</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+
+                    <!-- MAXIMUM HEART RATE -->
+                    <div class="input-group">
+
+                        <label>
+                            <i class="fa-solid fa-heart-pulse"></i> Maximum Heart Rate
+                        </label>
+
+                        <div class="input-box">
+                            <input
+                                type="number"
+                                id="thalach"
+                                placeholder="e.g. 150"
+                                min="50"
+                                max="250"
+                                required
+                            >
+                        </div>
+
+                    </div>
+
+
+                    <!-- EXERCISE ANGINA -->
+                    <div class="input-group">
+
+                        <label>
+                            <i class="fa-solid fa-person-running"></i> Exercise Angina
+                        </label>
+
+                        <div class="input-box">
+                            <select id="exang" required>
+                                <option value="" selected disabled>Select</option>
+                                <option value="1">Yes</option>
+                                <option value="0">No</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+
+                    <!-- OLDPEAK -->
+                    <div class="input-group">
+
+                        <label>
+                            <i class="fa-solid fa-chart-line"></i> Oldpeak
+                        </label>
+
+                        <div class="input-box">
+                            <input
+                                type="number"
+                                id="oldpeak"
+                                step="any"
+                                min="0"
+                                max="10"
+                                placeholder="e.g. 0.8"
+                                required
+                            >
+                        </div>
+
+                    </div>
+
+
+                    <!-- SLOPE -->
+                    <div class="input-group">
+
+                        <label>
+                            <i class="fa-solid fa-arrow-trend-up"></i> Slope
+                        </label>
+
+                        <div class="input-box">
+                            <select id="slope" required>
+                                <option value="" selected disabled>Select</option>
+                                <option value="0">Upsloping</option>
+                                <option value="1">Flat</option>
+                                <option value="2">Downsloping</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+
+                    <!-- CA -->
+                    <div class="input-group">
+
+                        <label>
+                            <i class="fa-solid fa-chart-column"></i> Major Vessels (CA)
+                        </label>
+
+                        <div class="input-box">
+                            <select id="ca" required>
+                                <option value="" selected disabled>Select</option>
+                                <option value="0">0</option>
+                                <option value="1">1</option>
+                                <option value="2">2</option>
+                                <option value="3">3</option>
+                                <option value="4">Unknown / Missing</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+
+                    <!-- THAL -->
+                    <div class="input-group">
+
+                        <label>
+                            <i class="fa-solid fa-dna"></i> Thal
+                        </label>
+
+                        <div class="input-box">
+                            <select id="thal" required>
+                                <option value="" selected disabled>Select</option>
+                                <option value="0">Unknown / Missing</option>
+                                <option value="1">Normal</option>
+                                <option value="2">Fixed Defect</option>
+                                <option value="3">Reversible Defect</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ANALYZE BUTTON -->
+                <button
+                    type="submit"
+                    class="analyze-btn"
+                    id="predictBtn"
+                >
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    Analyze Heart Health
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+
+            </form>
+
+
+            <!-- FEATURES -->
+            <div class="feature-row">
+
+                <div class="feature-box">
+                    <i class="fa-solid fa-brain"></i>
+
+                    <div>
+                        <strong>Machine<br>Learning</strong>
+                        <span>Powered</span>
+                    </div>
+                </div>
+
+
+                <div class="feature-box">
+                    <i class="fa-solid fa-shield-heart"></i>
+
+                    <div>
+                        <strong>Reliable<br>Insights</strong>
+                    </div>
+                </div>
+
+            </div>
+
+        </aside>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer id="contactSection">
+
+        <span>CardioGuard</span>
+
+        <span>
+            <i class="fa-solid fa-heart"></i>
+            Your Heart Matters
+        </span>
+
+    </footer>
+
+
+    <!-- Prediction Analytics -->
+<section class="analytics-section">
+
+    <div class="analytics-header">
+        <div>
+            <h2>Prediction Analytics</h2>
+            <p>Overview of all prediction records</p>
+        </div>
+    </div>
+
+    <div class="analytics-grid">
+
+        <div class="analytics-card">
+            <span class="analytics-label">Total Predictions</span>
+            <h3 id="totalPredictions">0</h3>
+        </div>
+
+        <div class="analytics-card">
+            <span class="analytics-label">Class 1 Predictions</span>
+            <h3 id="classOneCount">0</h3>
+        </div>
+
+        <div class="analytics-card">
+            <span class="analytics-label">Class 0 Predictions</span>
+            <h3 id="classZeroCount">0</h3>
+        </div>
+
+        <div class="analytics-card">
+            <span class="analytics-label">Average Probability</span>
+            <h3 id="averageProbability">0%</h3>
+        </div>
+
+    </div>
+
+    <div class="analytics-chart-card">
+        <h3>Prediction Distribution</h3>
+        <div class="chart-container">
+            <canvas id="predictionChart"></canvas>
+        </div>
+    </div>
+
+</div>
+
+</section>
+
+<!-- Model Performance -->
+<section class="model-performance-section">
+
+    <div class="performance-header">
+        <div>
+            <h2>Model Performance</h2>
+            <p>Performance metrics of the trained heart disease prediction model</p>
+        </div>
+    </div>
+
+    <div class="performance-grid">
+
+    <div class="performance-card">
+        <span>Accuracy</span>
+        <h3>85.25%</h3>
+    </div>
+
+    <div class="performance-card">
+        <span>ROC-AUC</span>
+        <h3>89.39%</h3>
+    </div>
+
+    <div class="performance-card">
+        <span>Precision</span>
+        <h3>83.33%</h3>
+    </div>
+
+    <div class="performance-card">
+        <span>Recall</span>
+        <h3>90.91%</h3>
+    </div>
+
+    <div class="performance-card">
+        <span>F1-Score</span>
+        <h3>86.96%</h3>
+    </div>
+
+</div>
+
+</section>
+
+<!-- PREDICTION HISTORY -->
+    <section class="history-section" id="historySection">
+
+        <div class="history-glow"></div>
+
+
+        <!-- HISTORY HEADER -->
+        <div class="history-top">
+
+            <div class="history-title">
+
+                <div class="history-icon">
+                    <span>♥</span>
+                </div>
+
+                <div>
+                    <div class="history-eyebrow">
+                        AI MONITORING
+                    </div>
+
+                    <h2>Prediction History</h2>
+
+                    <p>Your previous heart health assessments</p>
+                </div>
+
+            </div>
+
+
+            <div class="history-actions">
+
+    <button
+        type="button"
+        id="refreshHistoryBtn"
+        class="history-refresh-btn"
+    >
+        <span class="refresh-icon">↻</span>
+        Refresh
+    </button>
+
+    <button
+        type="button"
+        id="clearHistoryBtn"
+        class="clear-history-btn"
+    >
+        <i class="fa-solid fa-trash-can"></i>
+        Clear History
+    </button>
+
+</div>
+
+        </div>
+
+
+        <!-- HISTORY STATISTICS -->
+        <div class="history-stats">
+
+            <div class="history-stat">
+
+                <div class="stat-icon">⌁</div>
+
+                <div>
+                    <span>Total Analyses</span>
+                    <strong id="totalAnalyses">0</strong>
+                </div>
+
+            </div>
+
+
+            <div class="history-stat">
+
+                <div class="stat-icon">♥</div>
+
+                <div>
+                    <span>Latest Result</span>
+                    <strong id="latestResult">—</strong>
+                </div>
+
+            </div>
+
+
+            <div class="history-stat">
+
+                <div class="stat-icon">◉</div>
+
+                <div>
+                    <span>Latest Probability</span>
+                    <strong id="latestProbability">—</strong>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- HISTORY TABLE -->
+        <div class="history-panel">
+
+            <div class="history-panel-header">
+
+                <div>
+                    <span class="live-dot"></span>
+                    Analysis Records
+                </div>
+
+                <span class="secure-label">
+                    AI GENERATED
+                </span>
+
+            </div>
+
+
+            <div class="history-table-wrapper">
+
+                <table class="history-table">
+
+                    <thead>
+                        <tr>
+                            <th>Patient</th>
+                            <th>Age</th>
+                            <th>Blood Pressure</th>
+                            <th>Cholesterol</th>
+                            <th>AI Result</th>
+                            <th>Probability</th>
+                            <th>Analyzed</th>
+                        </tr>
+                    </thead>
+
+
+                    <tbody id="historyTableBody">
+
+                        <tr>
+                            <td colspan="7" class="history-empty">
+                                <div class="empty-icon">♥</div>
+                                <span>Click Refresh to load analysis records</span>
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+
+        <!-- HISTORY FOOTER -->
+        <div class="history-footer">
+
+            <span>✦</span>
+            CardioGuard AI analysis history
+
+            <span class="footer-line"></span>
+
+            <span>Educational use only</span>
+
+        </div>
+
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="aboutSection" class="about-section">
+
+        <h2>About CardioGuard</h2>
+
+        <p>
+            CardioGuard is an educational heart disease prediction project
+            that uses machine learning to analyze patient health parameters.
+            Its predictions are not a medical diagnosis.
+        </p>
+
+    </section>
+
+</div>
+
+
+<!-- JAVASCRIPT -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script src="script.js"></script>
+
+</body>
+</html>

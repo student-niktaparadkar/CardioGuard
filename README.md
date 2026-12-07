@@ -43,6 +43,12 @@ The application also provides prediction history, analytics, model performance m
 
 Several classification algorithms were evaluated during model development. Logistic Regression was selected and tuned using GridSearchCV.
 
+### Model Explainability
+
+SHAP (SHapley Additive exPlanations) is used to interpret
+the model's predictions and understand the contribution
+of individual features to heart disease risk predictions.
+
 ### Model Performance
 
 | Metric | Score |
@@ -56,6 +62,28 @@ Several classification algorithms were evaluated during model development. Logis
 **Best Parameters:**
 - C = 0.1
 - Solver = liblinear
+
+
+## Model Training and Evaluation
+
+Train and tune the Logistic Regression model:
+
+```bash
+python ml/train.py
+```
+
+Evaluate the saved model:
+
+```bash
+python ml/evaluate_model.py
+```
+
+The trained model is saved at:
+
+```text
+models/heart_disease_model.pkl
+```
+
 
 ## Project Structure
 
@@ -76,6 +104,11 @@ CardioGuard/
 │   └── 01_eda.ipynb
 │
 ├── ml/
+|   |__init__.py
+│   ├── preprocessing.py
+│   ├── train.py
+│   └── evaluate_model.py
+|
 ├── models/
 │   └── heart_disease_model.pkl
 │
@@ -86,6 +119,9 @@ CardioGuard/
 │   └── assets/
 │
 ├── tests/
+|    |test_prediction.py
+│    └── test_schemas.py
+|
 │
 ├── .env
 ├── .gitignore
@@ -98,7 +134,7 @@ CardioGuard/
 ### 1. Clone the repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone git clone https://github.com/student-niktaparadkar/CardioGuard.git
 cd CardioGuard
 ```
 
@@ -164,6 +200,29 @@ Open `frontend/index.html` using VS Code Live Server.
 | POST   | `/predict` | Generate a prediction       |
 | GET    | `/history` | Retrieve prediction history |
 | DELETE | `/history` | Clear prediction history    |
+
+
+## Testing
+
+The project includes automated tests using **Pytest** to verify prediction functionality and input validation.
+
+The test suite covers:
+- Prediction output validation.
+- Valid patient data validation.
+- Invalid age validation.
+- Invalid chest pain type validation.
+
+Run the tests using:
+
+```bash
+python -m pytest -v
+```
+
+**Test Results:**
+- Total tests: 4
+- Passed: 4
+- Failed: 0
+
 
 ## Disclaimer
 
